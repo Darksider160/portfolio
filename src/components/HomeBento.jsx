@@ -5,7 +5,6 @@ import {
   Instagram,
   Layers,
   Mail,
-  Sparkles,
   User,
 } from 'lucide-react';
 import { ToolIcon } from './ToolIcons';
@@ -48,10 +47,7 @@ export function HomeBento({ data, onNavigate }) {
               <User size={18} strokeWidth={1.6} />
             </div>
             <div className="bento-visual-copy">
-              <span className="bento-visual-kicker">
-                <Sparkles size={11} aria-hidden="true" />
-                <span>{person.role}</span>
-              </span>
+              <span className="bento-visual-kicker">{person.role}</span>
               <p className="bento-visual-sub">
                 Clarity, layout craft &amp; user-centered systems.
               </p>
@@ -110,10 +106,9 @@ export function HomeBento({ data, onNavigate }) {
           {...hoverProps('Contact')}
         >
           <div className="bento-card-visual bento-contact-visual">
-            <span className="bento-status-pill">
-              <span className="bento-status-dot" aria-hidden="true" />
-              <span>Available for UI/UX work</span>
-            </span>
+            <div className="bento-icon-badge" aria-hidden="true">
+              <Mail size={18} strokeWidth={1.6} />
+            </div>
 
             <div className="bento-contact-chips">
               <span className="bento-contact-chip">
