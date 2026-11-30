@@ -5,6 +5,7 @@ import {
   Instagram,
   Layers,
   Mail,
+  Phone,
   User,
 } from 'lucide-react';
 import { ToolIcon } from './ToolIcons';
@@ -114,6 +115,10 @@ export function HomeBento({ data, onNavigate }) {
               <span className="bento-contact-chip">
                 <Mail size={14} strokeWidth={1.6} aria-hidden="true" />
                 <span>{person.email}</span>
+              </span>
+              <span className="bento-contact-chip">
+                <Phone size={14} strokeWidth={1.6} aria-hidden="true" />
+                <span>{person.phone}</span>
               </span>
               <span className="bento-contact-chip">
                 <Instagram size={14} strokeWidth={1.6} aria-hidden="true" />

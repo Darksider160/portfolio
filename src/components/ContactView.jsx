@@ -46,21 +46,24 @@ export function ContactView({ data }) {
           </button>
 
           <div className="contact-links-list">
-            {contact.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={link.href.startsWith('mailto:') ? undefined : 'noreferrer'}
-                className="contact-link-row"
-              >
-                <span className="contact-link-label">{link.label}</span>
-                <span className="contact-link-right">
-                  <span className="contact-link-handle">{link.handle}</span>
-                  <ArrowUpRight size={15} />
-                </span>
-              </a>
-            ))}
+            {contact.links.map((link) => {
+              const isExternal = link.href.startsWith('http');
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noreferrer' : undefined}
+                  className="contact-link-row"
+                >
+                  <span className="contact-link-label">{link.label}</span>
+                  <span className="contact-link-right">
+                    <span className="contact-link-handle">{link.handle}</span>
+                    <ArrowUpRight size={15} />
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
 

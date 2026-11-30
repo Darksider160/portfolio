@@ -11,6 +11,7 @@ export const PORTFOLIO_DATA = {
     location: 'India',
     timeZone: 'Asia/Kolkata',
     email: 'dhruvsharma85525@gmail.com',
+    phone: '7827218071',
     portrait: '/images/portrait.jpg',
     availability: 'Available for UI/UX design & product projects',
   },
@@ -87,6 +88,7 @@ export const PORTFOLIO_DATA = {
     heading: 'Contact',
     intro: 'Looking for a UI & UX Designer for your web app, product redesign, or design system? Let’s connect.',
     links: [
+      { label: 'Phone', handle: '7827218071', href: 'tel:7827218071' },
       { label: 'Instagram', handle: '@dhruvsharma160', href: 'https://www.instagram.com/dhruvsharma160/' },
       { label: 'Email', handle: 'dhruvsharma85525@gmail.com', href: 'mailto:dhruvsharma85525@gmail.com' },
       { label: 'Aryan Pandit (Live)', handle: 'aryanpandit.live', href: 'https://www.aryanpandit.live/' },
