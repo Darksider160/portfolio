@@ -137,13 +137,15 @@ export function PortfolioView({ data }) {
             <div className="project-preview">
               <img
                 src={project.backdrop}
-                alt=""
+                alt={`${project.title} preview`}
                 className="project-backdrop"
                 style={project.backdropTint ? { filter: project.backdropTint } : undefined}
               />
-              <div className="project-mockup-stage">
-                <ProjectMockup project={project} />
-              </div>
+              {project.mockupType !== 'screenshot' && (
+                <div className="project-mockup-stage">
+                  <ProjectMockup project={project} />
+                </div>
+              )}
             </div>
             <footer className="project-meta">
               <span className="project-title">{project.title}</span>
@@ -184,7 +186,7 @@ export function PortfolioView({ data }) {
             <div className="project-modal-preview">
               <img
                 src={selectedProject.backdrop}
-                alt=""
+                alt={`${selectedProject.title} preview`}
                 className="project-backdrop"
                 style={
                   selectedProject.backdropTint
@@ -192,9 +194,11 @@ export function PortfolioView({ data }) {
                     : undefined
                 }
               />
-              <div className="project-mockup-stage">
-                <ProjectMockup project={selectedProject} />
-              </div>
+              {selectedProject.mockupType !== 'screenshot' && (
+                <div className="project-mockup-stage">
+                  <ProjectMockup project={selectedProject} />
+                </div>
+              )}
             </div>
 
             <p className="project-modal-summary">{selectedProject.summary}</p>
