@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowUpRight,
   GraduationCap,
@@ -12,15 +12,26 @@ import { ToolIcon } from './ToolIcons';
 
 export function HomeBento({ data, onNavigate }) {
   const { person, tools, portfolio } = data;
+  const [hoveredTitle, setHoveredTitle] = useState(null);
   // Duplicate tools list for seamless marquee on narrow widths
   const marqueeTools = [...tools, ...tools];
   const featuredProjects = portfolio.projects.slice(0, 2);
+  const heroTitle = hoveredTitle || person.name;
+
+  const hoverProps = (label) => ({
+    onMouseEnter: () => setHoveredTitle(label),
+    onMouseLeave: () => setHoveredTitle(null),
+    onFocus: () => setHoveredTitle(label),
+    onBlur: () => setHoveredTitle(null),
+  });
 
   return (
     <main className="home-bento-stage">
       {/* Giant display name whose lower edge sits behind the frosted top edge of the top bento cards */}
       <div className="hero-wordmark-wrap" aria-hidden="false">
-        <h1 className="hero-wordmark">{person.name}</h1>
+        <h1 key={heroTitle} className="hero-wordmark hero-wordmark-swap">
+          {heroTitle}
+        </h1>
       </div>
 
       <section className="bento-grid" aria-label="Portfolio navigation">
@@ -29,6 +40,7 @@ export function HomeBento({ data, onNavigate }) {
           type="button"
           className="bento-card bento-about bento-frosted-top"
           onClick={() => onNavigate('about')}
+          {...hoverProps('About')}
         >
           <span className="bento-frost-sheen" aria-hidden="true" />
           <div className="bento-card-visual bento-about-visual">
@@ -55,6 +67,7 @@ export function HomeBento({ data, onNavigate }) {
           type="button"
           className="bento-card bento-portfolio bento-frosted-top"
           onClick={() => onNavigate('portfolio')}
+          {...hoverProps('Portfolio')}
         >
           <span className="bento-frost-sheen" aria-hidden="true" />
           <div className="bento-card-visual bento-portfolio-visual">
@@ -94,6 +107,7 @@ export function HomeBento({ data, onNavigate }) {
           type="button"
           className="bento-card bento-contact"
           onClick={() => onNavigate('contact')}
+          {...hoverProps('Contact')}
         >
           <div className="bento-card-visual bento-contact-visual">
             <span className="bento-status-pill">
@@ -160,6 +174,7 @@ export function HomeBento({ data, onNavigate }) {
           type="button"
           className="bento-card bento-resume"
           onClick={() => onNavigate('resume')}
+          {...hoverProps('Resume')}
         >
           <div className="bento-card-visual bento-resume-visual">
             <div className="bento-icon-badge is-compact" aria-hidden="true">
